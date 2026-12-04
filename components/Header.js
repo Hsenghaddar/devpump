@@ -1,6 +1,7 @@
 "use client";
 
-import { Search } from "lucide-react";
+import Link from "next/link";
+import { GraduationCap, Search } from "lucide-react";
 import Logo from "./Logo";
 import CommandPalette from "./CommandPalette";
 
@@ -25,6 +26,12 @@ export default function Header() {
           </span>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <Link
+            href="/programs"
+            className="brut-sm brut-press flex items-center gap-1.5 bg-[var(--cat-text)] px-3 py-1.5 text-sm font-semibold text-ink lg:hidden"
+          >
+            <GraduationCap size={15} /> Programs
+          </Link>
           <button
             onClick={() => window.dispatchEvent(new Event("devpump:search"))}
             className="brut-sm brut-press flex items-center gap-2 bg-white px-3 py-1.5 text-sm font-semibold text-ink lg:hidden"
@@ -32,7 +39,7 @@ export default function Header() {
           >
             <Search size={15} /> Search
           </button>
-          <span className="brut-sm label-mono flex items-center gap-1.5 bg-[#7fd3a4] px-2.5 py-1 font-bold text-ink">
+          <span className="brut-sm label-mono hidden items-center gap-1.5 bg-[#7fd3a4] px-2.5 py-1 font-bold text-ink sm:flex">
             <span className="h-2 w-2 rounded-full border border-ink bg-white" /> Local
           </span>
         </div>

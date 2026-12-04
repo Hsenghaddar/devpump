@@ -1,6 +1,7 @@
 import { Inter, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import Motion from "@/components/Motion";
 import { LogoMark } from "@/components/Logo";
 import "./globals.css";
 
@@ -30,7 +31,9 @@ export default function RootLayout({ children }) {
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <Motion>{children}</Motion>
+          </main>
           <footer className="border-t-2 border-ink bg-ink text-white/80">
             <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-8 text-sm">
               <LogoMark className="h-4 w-4" />

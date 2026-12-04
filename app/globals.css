@@ -252,3 +252,13 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash {
+    animation: none;
+  }
+  .brut-hover,
+  .brut-press {
+    transition: none;
+  }
+}

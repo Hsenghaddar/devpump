@@ -6,6 +6,9 @@ import { useState } from "react";
 import { ChevronRight, GraduationCap, Home, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_STYLE, LIFTS } from "@/lib/lifts";
 import Logo from "./Logo";
+import { PROGRAMS } from "@/lib/programs";
+
+const courses = PROGRAMS[0].courses.filter((c) => c.lessons.some((l) => l.status === "live"));
 
 /** JellyKit-style left rail: search, home, and every lift grouped by category. */
 export default function Sidebar() {
@@ -43,11 +46,49 @@ export default function Sidebar() {
           >
             <Home size={17} /> Home
           </Link>
-          <span className="flex cursor-default items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold text-muted">
+          <Link
+            href="/programs"
+            className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold ${
+              pathname.startsWith("/programs") ? "bg-ink text-white" : "text-ink hover:bg-ink/10"
+            }`}
+          >
             <GraduationCap size={17} /> Programs
-            <span className="label-mono ml-auto rounded border border-muted/60 px-1 text-[9px]">soon</span>
-          </span>
+            <span className="label-mono ml-auto rounded border border-current px-1 text-[9px]">RHU</span>
+          </Link>
         </nav>
+
+        <div className="label-mono mt-6 px-3 font-semibold text-muted">RHU courses</div>
+        <div className="mt-2 space-y-1">
+          {courses.map((c) => {
+            const href = `/programs/rhu/${c.slug}`;
+            const on = pathname.startsWith(href);
+            return (
+              <div key={c.slug}>
+                <Link href={href} className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold ${on ? "bg-ink/10 text-ink" : "text-ink hover:bg-ink/10"}`}>
+                  <span className="brut-sm px-1 font-mono text-[10px] font-bold" style={{ background: c.tint }}>
+                    {c.code.split(" ")[1]}
+                  </span>
+                  <span className="flex-1 truncate">{c.title}</span>
+                </Link>
+                {on && (
+                  <div className="mb-1 ml-6 border-l-2 border-ink/20 pl-3">
+                    {c.lessons
+                      .filter((l) => l.status === "live")
+                      .map((l) => (
+                        <Link
+                          key={l.slug}
+                          href={`${href}/${l.slug}`}
+                          className={`block rounded px-2 py-1.5 text-sm ${pathname === `${href}/${l.slug}` ? "bg-accent font-semibold text-white" : "text-ink hover:bg-ink/10"}`}
+                        >
+                          {l.chapter}. {l.title}
+                        </Link>
+                      ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
         <div className="label-mono mt-6 px-3 font-semibold text-muted">Lifts</div>
         <div className="mt-2 space-y-1">
