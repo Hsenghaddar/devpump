@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Eye, MousePointerClick, Play, Zap } from "lucide-react";
 import { CATEGORIES, CATEGORY_STYLE, LIFTS } from "@/lib/lifts";
+import { SYSTEM_LESSONS } from "@/lib/systemDesign";
 
 function LiftCard({ lift }) {
   const live = lift.status === "live";
@@ -134,6 +135,27 @@ export default function Home() {
               <h3 className="mt-4 text-lg font-extrabold text-ink">{r.title}</h3>
               <p className="mt-1 text-sm text-body">{r.body}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* System design */}
+      <section className="mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="display text-3xl sm:text-4xl">The gym floor: system design</h2>
+          <Link href="/system-design" className="label-mono font-bold text-accent">
+            All lessons →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {SYSTEM_LESSONS.map((l) => (
+            <Link key={l.slug} href={`/system-design/${l.slug}`} className="brut brut-hover flex flex-col p-5">
+              <span className="brut-sm self-start px-2 py-0.5 text-xs font-bold text-ink" style={{ background: l.tint }}>
+                {l.minutes} min
+              </span>
+              <h3 className="mt-3 text-lg font-extrabold text-ink">{l.title}</h3>
+              <p className="mt-1 text-sm text-body">{l.summary}</p>
+            </Link>
           ))}
         </div>
       </section>

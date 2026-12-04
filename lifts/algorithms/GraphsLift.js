@@ -19,7 +19,7 @@ const INK = "#102a3a";
 
 function GraphView({ g, step, path, start }) {
   const R = 130;
-  const pos = Object.fromEntries(g.nodes.map((n, i) => [n, [180 + R * Math.cos((2 * Math.PI * i) / g.nodes.length - Math.PI / 2), 160 + R * Math.sin((2 * Math.PI * i) / g.nodes.length - Math.PI / 2)]]));
+  const pos = Object.fromEntries(g.nodes.map((n, i) => [n, [180 + R * Math.cos((2 * Math.PI * i) / g.nodes.length - Math.PI / 2), 160 + R * Math.sin((2 * Math.PI * i) / g.nodes.length - Math.PI / 2)].map((v) => Math.round(v * 100) / 100)]));
   const visited = new Set(step?.visited ?? []);
   const frontier = new Set(step?.frontier ?? []);
   const treeEdge = (u, v) => step && (step.prev?.[v] === u || step.prev?.[u] === v) && visited.has(u) && visited.has(v);

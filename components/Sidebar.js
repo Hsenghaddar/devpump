@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ChevronRight, GraduationCap, Home, Search } from "lucide-react";
+import { ChevronRight, GraduationCap, Home, Network, Search } from "lucide-react";
 import { CATEGORIES, CATEGORY_STYLE, LIFTS } from "@/lib/lifts";
 import Logo from "./Logo";
 import { PROGRAMS } from "@/lib/programs";
@@ -54,6 +54,14 @@ export default function Sidebar() {
           >
             <GraduationCap size={17} /> Programs
             <span className="label-mono ml-auto rounded border border-current px-1 text-[9px]">RHU</span>
+          </Link>
+          <Link
+            href="/system-design"
+            className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-semibold ${
+              pathname.startsWith("/system-design") ? "bg-ink text-white" : "text-ink hover:bg-ink/10"
+            }`}
+          >
+            <Network size={17} /> System design
           </Link>
         </nav>
 

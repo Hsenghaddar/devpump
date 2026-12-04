@@ -3,9 +3,10 @@
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, Network } from "lucide-react";
 import { LIFTS, CATEGORIES } from "@/lib/lifts";
 import { PROGRAMS, liveLessons } from "@/lib/programs";
+import { SYSTEM_LESSONS } from "@/lib/systemDesign";
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -78,6 +79,19 @@ export default function CommandPalette() {
             ))}
           </Command.Group>
         ))}
+        <Command.Group heading="System design">
+          {SYSTEM_LESSONS.map((l) => (
+            <Command.Item
+              key={l.slug}
+              value={`system design ${l.title} ${l.parts.join(" ")}`}
+              onSelect={() => goHref(`/system-design/${l.slug}`)}
+              className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted"
+            >
+              <Network size={16} strokeWidth={1.8} className="text-accent" />
+              <span className="flex-1">{l.title}</span>
+            </Command.Item>
+          ))}
+        </Command.Group>
         <Command.Group heading="RHU courses">
           {courses.map((c) => (
             <Command.Item
