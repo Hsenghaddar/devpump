@@ -181,6 +181,9 @@ input[type="range"] {
   --cat-encoding: #7fd3c7;
   --cat-network: #9db8d2;
   --cat-time: #f2c35e;
+  --cat-workflow: #f4a27a;
+  --cat-data: #a8d672;
+  --cat-algo: #f19ac2;
 }
 body {
   background: var(--paper);

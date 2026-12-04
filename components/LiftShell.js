@@ -15,7 +15,7 @@ import { CATEGORY_STYLE, LIFTS } from "@/lib/lifts";
  * Props: lift (registry entry), children (the tool UI), lesson (the Form check lesson
  * built from the current input as { lesson, steps }), formCheckDisabledReason (string if input is invalid).
  */
-export default function LiftShell({ lift, children, lesson, formCheckDisabledReason }) {
+export default function LiftShell({ lift, children, lesson, formCheckDisabledReason, resetKey }) {
   const [open, setOpen] = useState(false);
   const playerRef = useRef(null);
 
@@ -79,7 +79,7 @@ export default function LiftShell({ lift, children, lesson, formCheckDisabledRea
               exit={{ opacity: 0, height: 0 }}
               className="mt-6 overflow-hidden"
             >
-              <StepPlayer lesson={lesson.lesson} steps={lesson.steps} />
+              <StepPlayer key={resetKey} lesson={lesson.lesson} steps={lesson.steps} />
             </motion.div>
           )}
         </AnimatePresence>
