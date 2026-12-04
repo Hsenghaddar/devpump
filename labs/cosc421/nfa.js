@@ -14,7 +14,7 @@ export const NFA_ENDS_IN_01 = {
   },
 };
 
-const sortSet = (set) => [...set].sort();
+const sortSet = (set) => [...set].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
 /** All states reachable from `states` using only ε-moves (including themselves). */
 export function epsClosure(nfa, states) {
