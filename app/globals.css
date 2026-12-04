@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
+/* devpump theme: matches the RHU ACM chapter site (rhu.acm.org) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f5f8fa;
+  --panel: #ffffff;
+  --panel-2: #e8f0f5;
+  --line: #b9c9d4;
+  --text: #102a3a;
+  --body: #22394a;
+  --muted: #4d6170;
+  --accent: #0b6f9e; /* ACM blue (dark), used for buttons and text */
+  --accent-bright: #1595d1; /* ACM blue */
+  --accent-soft: #eaf6fc;
+  --accent-ink: #ffffff;
+  --purple: #54217b; /* RHU purple */
+  --ink: #102a3a;
+  --good: #198754;
+  --bad: #dc3545;
+  --warn: #b86e00;
+  --info: #1595d1;
+  /* JWT part colors */
+  --jwt-h: #c2255c;
+  --jwt-p: #6f42c1;
+  --jwt-s: #0b6f9e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-purple: var(--purple);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-jwt-h: var(--jwt-h);
+  --color-jwt-p: var(--jwt-p);
+  --color-jwt-s: var(--jwt-s);
+  --font-sans: var(--font-inter);
+  /* RHU ACM uses small, crisp corners */
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--panel);
+  color: var(--body);
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Hero backdrop: soft sky like rhu.acm.org, with a faint grid */
+.bg-grid {
+  background-color: #dceff8;
+  background-image:
+    linear-gradient(to right, rgba(11, 111, 158, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 111, 158, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* cmdk palette */
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 42, 58, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+}
+[cmdk-dialog] {
+  position: fixed;
+  top: 15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 32px));
+  z-index: 51;
+}
+[cmdk-item][data-selected="true"] {
+  background: var(--panel-2);
+  color: var(--text);
+}
+[cmdk-item][data-disabled="true"] {
+  opacity: 0.45;
+}
+[cmdk-group-heading] {
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Thin scrollbars inside panels */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+/* Lesson stage: isometric diamond grid */
+.stage-grid {
+  background-color: #f3f9fc;
+  background-image:
+    repeating-linear-gradient(30deg, rgba(11, 111, 158, 0.07) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(150deg, rgba(11, 111, 158, 0.07) 0 1px, transparent 1px 34px);
+}
+.iso-text {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.flow-dash {
+  animation: flow-dash 0.9s linear infinite;
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+/* Pause button freezes every CSS animation inside the stage */
+.stage-paused *,
+.stage-paused *::before,
+.stage-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Chunky "pressable" buttons */
+.btn-chunky {
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-chunky:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none !important;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* Section heading with the purple bar, as on rhu.acm.org */
+.eyebrow-bar::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-bottom: 14px;
+  background: var(--purple);
+}
+
+/* ---------- Neo-brutalist kit (JellyKit-style, RHU ACM colors) ---------- */
+:root {
+  --paper: #e4ecf2;
+  --shadow-ink: #102a3a;
+  --cat-security: #7cc4ea;
+  --cat-text: #bd9fe0;
+  --cat-encoding: #7fd3c7;
+  --cat-network: #9db8d2;
+  --cat-time: #f2c35e;
+}
+body {
+  background: var(--paper);
+}
+.brut {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+.brut-sm {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.brut-flat {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.brut-hover {
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.brut-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
+}
+.brut-press {
+  transition: transform 0.09s ease, box-shadow 0.09s ease;
+}
+.brut-press:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+}
+.brut-press:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow-ink);
+}
+.display {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  color: var(--ink);
+}
+.hl-box {
+  display: inline-block;
+  padding: 0.04em 0.18em 0.08em;
+  background: var(--accent-bright);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+.kbd {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 0 5px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 18px;
+  background: #fff;
+  box-shadow: 1px 1px 0 var(--shadow-ink);
+  color: var(--ink);
+}
+.label-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
